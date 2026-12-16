@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عرض سعر ورشة سيارات قطر</title>
+<meta name="claude:search" content="عرض سعر وبروبوزل لحملة محتوى فيديو لورشة إصلاح سيارات في قطر تستهدف المقيمين. يعرض أفكار المحتوى، المقارنة بين التصوير بالجوال والكاميرا الاحترافية، ثلاث باقات شهرية وخيارات مستقلة وإضافات وشروط الدفع. صفحة عربية بتصميم ورقة عرض سعر قابلة للطباعة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: A4-style quotation sheet, graphite header band, signal-orange accents, packages as three columns with the middle one raised. */
+:root{
+  --ink:#1c2128;
+  --paper:#fbfaf7;
+  --steel:#5d6670;
+  --line:#dcd9d0;
+  --signal:#e8590c;
+  --signal-soft:#fdeee3;
+  --graphite:#1c2128;
+  --font-display:'Cairo',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans Arabic','Cairo',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:#e9e7e0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;max-width:980px;margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.3;text-wrap:balance;margin:0}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+header{background:var(--graphite);color:#fff;padding:36px 32px 28px;border-bottom:6px solid var(--signal)}
+.brand{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;font-family:var(--font-display);font-weight:700;color:#c9cfd6;font-size:14px;letter-spacing:.02em}
+.brand b{color:#fff;font-size:18px;letter-spacing:.14em;direction:ltr}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:900;margin:22px 0 6px}
+header h1 em{font-style:normal;color:var(--signal)}
+header .sub{color:#c9cfd6;max-width:60ch}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-top:26px;border-top:1px solid #39424d}
+.meta div{padding:12px 0;font-size:14px;color:#c9cfd6}
+.meta b{display:block;color:#fff;font-family:var(--font-display);font-size:16px}
+main{padding:8px 32px 40px}
+section{padding:34px 0 6px}
+h2{font-size:26px;font-weight:800;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+h2 .n{font-family:var(--font-display);background:var(--signal);color:#fff;font-size:15px;min-width:32px;height:32px;border-radius:4px;display:grid;place-items:center}
+.lead{color:var(--steel);margin-bottom:18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{border:1px solid var(--line);background:#fff;padding:16px 18px;border-radius:6px}
+.box h3{font-size:18px;margin-bottom:4px}
+.box p,.box li{font-size:15px;color:#333b44}
+.box ul{margin:6px 0 0;padding-inline-start:20px}
+.ideas{counter-reset:i;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.idea{border-inline-start:4px solid var(--signal);background:#fff;padding:12px 16px;border-radius:0 6px 6px 0;border-block:1px solid var(--line);border-inline-end:1px solid var(--line)}
+.idea h3{font-size:17px}
+.idea p{font-size:14.5px;color:var(--steel)}
+.idea .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--signal);background:var(--signal-soft);padding:0 8px;border-radius:3px;margin-top:4px}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--graphite);color:#fff;font-family:var(--font-display);font-weight:600;font-size:14px}
+td:first-child{font-weight:600}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px;align-items:stretch;margin-top:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;position:relative}
+.card.rec{border:2px solid var(--signal);box-shadow:0 10px 30px -14px rgba(232,89,12,.45)}
+.card .flag{position:absolute;top:-13px;inset-inline-start:18px;background:var(--signal);color:#fff;font-size:12.5px;font-weight:700;padding:1px 12px;border-radius:3px;font-family:var(--font-display)}
+.card h3{font-size:22px;font-weight:800}
+.card .for{font-size:14px;color:var(--steel);min-height:46px}
+.price{font-family:var(--font-display);font-weight:900;font-size:40px;line-height:1;margin-top:2px}
+.price small{font-size:14px;font-weight:600;color:var(--steel);margin-inline-start:6px}
+.card ul{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.card li{padding-inline-start:22px;position:relative}
+.card li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:9px;height:5px;border-inline-start:2px solid var(--signal);border-bottom:2px solid var(--signal);transform:rotate(-45deg)}
+.card li.no{color:#9a9fa6}
+.card li.no::before{border-color:#c8ccd1}
+.card .per{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--steel)}
+.note{background:var(--signal-soft);border:1px solid #f4cdb3;border-radius:6px;padding:12px 16px;font-size:14.5px;margin-top:14px}
+.total td{background:#f1efe8;font-weight:700}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.sign div{border-top:1.5px solid var(--ink);padding-top:8px;font-size:14px;color:var(--steel)}
+footer{background:var(--graphite);color:#c9cfd6;padding:18px 32px;font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:560px){header,main,footer{padding-inline:18px}.sign{grid-template-columns:1fr}}
+@media print{html{background:#fff}body{max-width:none}section{break-inside:avoid}.card,.box,.idea{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><b>ALFAYTRI</b><span>Media &amp; Marketing</span></div>
+  <h1>عرض سعر وبروبوزل<br><em>حملة محتوى فيديو لورشة السيارات</em></h1>
+  <p class="sub">خطة تصوير وإنتاج فيديوهات قصيرة تجلب لورشتكم عملاء من المقيمين في قطر، بأسعار واضحة وخيارات تناسب كل ميزانية.</p>
+  <div class="meta">
+    <div>مقدم إلى<b>[اسم الورشة]</b></div>
+    <div>رقم العرض<b class="num">QT-2026-1216</b></div>
+    <div>التاريخ<b class="num">16 / 12 / 2026</b></div>
+    <div>صلاحية العرض<b>14 يومًا</b></div>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <h2><span class="n">1</span>فهمنا لمشروعكم</h2>
+  <p class="lead">ورشة إصلاح سيارات شاملة في قطر، وتريد أن تركّز على شريحة المقيمين أصحاب القدرة الشرائية الجيدة، وعلى الأعمال السريعة ذات الأسعار الصغيرة التي تتكرر كل يوم.</p>
+  <div class="grid2">
+    <div class="box"><h3>الجمهور المستهدف</h3><ul>
+      <li>مقيمون من جنسيات عربية وآسيوية وأفريقية وغربية</li>
+      <li>موظفون وعائلات يبحثون عن ورشة قريبة وسريعة وبسعر واضح</li>
+      <li>يتخذون القرار عبر التقييمات ومقاطع الفيديو وخرائط جوجل وواتساب</li>
+    </ul></div>
+    <div class="box"><h3>الخدمات التي نروّج لها</h3><ul>
+      <li>سمكرة سريعة وإزالة الخدوش والبعجات الصغيرة</li>
+      <li>تلميع وإصلاح الليتات والإضاءة</li>
+      <li>تغيير زيت وبطارية وفرامل وفحص سريع</li>
+      <li>أعمال من 50 إلى 300 ريال تُنجز في نفس اليوم</li>
+    </ul></div>
+    <div class="box"><h3>الرسالة التسويقية</h3><p><strong>«سعر واضح قبل الشغل، وسيارتك جاهزة في نفس اليوم.»</strong></p><p style="margin-top:6px">نبني الثقة بالشفافية في السعر والسرعة، وليس بالفخامة. لذلك يناسب هذا النوع من الورش محتوى حقيقي وبسيط وقريب من الناس.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">2</span>أفكار المحتوى</h2>
+  <p class="lead">ستة محاور تتكرر بصيغ مختلفة كل شهر. هذه عينة أولية، ونعتمد القائمة النهائية معكم في أول اجتماع.</p>
+  <div class="ideas">
+    <div class="idea"><h3>«كم يكلف؟»</h3><p>نصوّر العطل أمام العميل ونكتب السعر على الشاشة قبل بدء الشغل ثم بعده.</p><span class="tag">يجلب الثقة</span></div>
+    <div class="idea"><h3>قبل وبعد</h3><p>خدش أو ليت مكسور أو فانوس معتم، ثم النتيجة خلال دقائق مع الوقت المستغرق.</p><span class="tag">الأعلى مشاهدة</span></div>
+    <div class="idea"><h3>جاهزة خلال ساعة</h3><p>سلسلة أعمال سريعة بعدّاد زمني: بطارية، ليتات، تلميع، فحص.</p><span class="tag">تبرز السرعة</span></div>
+    <div class="idea"><h3>اسأل الميكانيكي</h3><p>الفني يجيب في 30 ثانية عن سؤال شائع: متى أغيّر الزيت؟ لماذا يهتز الدركسون؟</p><span class="tag">خبرة وثقة</span></div>
+    <div class="idea"><h3>عروض الأسبوع</h3><p>فيديو أسبوعي قصير بعرض واضح بسعر ثابت وزر واتساب للحجز.</p><span class="tag">مبيعات مباشرة</span></div>
+    <div class="idea"><h3>مواسم قطر</h3><p>حرارة الصيف وفحص المكيف، موسم الأمطار، قبل السفر، ورمضان، واليوم الوطني.</p><span class="tag">توقيت ذكي</span></div>
+  </div>
+  <div class="note"><strong>ميزة تنافسية:</strong> ترجمة الفيديوهات إلى الإنجليزية، ويمكن إضافة الهندية أو الأوردو أو المالايالام أو التاغالوغ، فمعظم عملاء الشريحة المستهدفة يتحدثون إحدى هذه اللغات.</div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>طريقتان للإنتاج</h2>
+  <p class="lead">نقترح الجمع بينهما: الجوال للمحتوى اليومي السريع، والكاميرا الاحترافية لفيديوهات قليلة تمثل واجهة الورشة.</p>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>تصوير بالجوال (سريع)</th><th>كاميرا احترافية</th></tr></thead>
+    <tbody>
+      <tr><td>الأسلوب</td><td>تصوير عفوي داخل الورشة بجوال حديث ومثبّت وميكروفون، ويناسب ورشة غير فاخرة</td><td>إضاءة وعدسات وحركة كاميرا بمصوّر مختص</td></tr>
+      <tr><td>الأنسب لـ</td><td>«قبل وبعد»، «اسأل الميكانيكي»، العروض الأسبوعية</td><td>فيديو تعريفي بالورشة، إعلان ممول، فيديو الإطلاق</td></tr>
+      <tr><td>مدة التسليم</td><td>24 إلى 48 ساعة</td><td>5 إلى 7 أيام</td></tr>
+      <tr><td>الميزة</td><td>سعر منخفض وعدد كبير ومرونة عالية</td><td>جودة أعلى وانطباع أقوى للإعلانات</td></tr>
+      <tr><td>السعر عند الطلب المنفرد</td><td><span class="num">450</span> ريال للفيديو</td><td><span class="num">2,000</span> ريال للفيديو</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>الباقات الشهرية</h2>
+  <p class="lead">الحد الأدنى للتعاقد ثلاثة أشهر، لأن نتائج المحتوى تظهر بالتراكم. الأسعار بالريال القطري، ولا تشمل ميزانية الإعلانات.</p>
+  <div class="pk">
+    <div class="card">
+      <h3>انطلاقة</h3>
+      <p class="for">بداية سريعة بتكلفة منخفضة، كلها بالجوال.</p>
+      <div class="price"><span class="num">3,000</span><small>ريال / شهر</small></div>
+      <ul>
+        <li>8 فيديوهات قصيرة (Reels / TikTok / Snapchat)</li>
+        <li>زيارة تصوير واحدة أو زيارتان في الشهر</li>
+        <li>مونتاج وموسيقى وترجمة عربي وإنجليزي</li>
+        <li>كتابة الأفكار والنصوص والوصف</li>
+        <li>النشر على منصتين</li>
+        <li class="no">فيديو بكاميرا احترافية</li>
+        <li class="no">إدارة الإعلانات</li>
+      </ul>
+      <div class="per">يعادل نحو <span class="num">375</span> ريال للفيديو</div>
+    </div>
+    <div class="card rec">
+      <span class="flag">الأكثر طلبًا</span>
+      <h3>نمو</h3>
+      <p class="for">محتوى يومي سريع مع فيديو احترافي واحد يمثل الورشة.</p>
+      <div class="price"><span class="num">5,500</span><small>ريال / شهر</small></div>
+      <ul>
+        <li>12 فيديو بالجوال</li>
+        <li>فيديو واحد بكاميرا احترافية (إعلان أو تعريف)</li>
+        <li>زيارتا تصوير في الشهر</li>
+        <li>مونتاج وترجمة عربي وإنجليزي</li>
+        <li>النشر على 3 منصات مع صور مصغرة</li>
+        <li>تقرير أداء شهري</li>
+        <li class="no">إدارة الإعلانات (إضافة اختيارية)</li>
+      </ul>
+      <div class="per">وفر نحو <span class="num">600</span> ريال مقارنة بشراء الفيديوهات منفردة</div>
+    </div>
+    <div class="card">
+      <h3>تميّز</h3>
+      <p class="for">حضور كامل ونتائج أسرع، مع إعلانات مدارة.</p>
+      <div class="price"><span class="num">9,500</span><small>ريال / شهر</small></div>
+      <ul>
+        <li>16 فيديو بالجوال</li>
+        <li>3 فيديوهات بكاميرا احترافية</li>
+        <li>4 زيارات تصوير في الشهر</li>
+        <li>ترجمة عربي وإنجليزي ولغة ثالثة</li>
+        <li>إدارة إعلانات Meta وTikTok وSnapchat</li>
+        <li>تحسين صفحة جوجل ماب وردود التقييمات</li>
+        <li>تقرير أداء وجلسة مراجعة شهرية</li>
+      </ul>
+      <div class="per">يعادل نحو <span class="num">500</span> ريال للفيديو شاملًا الإعلانات</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>خيارات مستقلة بدون اشتراك</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>الخدمة</th><th>المحتوى</th><th>السعر (ريال)</th></tr></thead>
+    <tbody>
+      <tr><td>حزمة الإطلاق</td><td>يوم تصوير احترافي: فيديو تعريفي واحد مدته 60 ثانية + 4 مقاطع قصيرة مقتطعة + 6 فيديوهات بالجوال</td><td><span class="num">4,500</span></td></tr>
+      <tr><td>فيديو بالجوال</td><td>تصوير ومونتاج وترجمة، فيديو واحد قصير</td><td><span class="num">450</span></td></tr>
+      <tr><td>فيديو بكاميرا احترافية</td><td>مصوّر مختص ومونتاج وتصحيح ألوان، فيديو واحد</td><td><span class="num">2,000</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">6</span>إضافات اختيارية</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>الإضافة</th><th>السعر (ريال)</th></tr></thead>
+    <tbody>
+      <tr><td>إدارة الإعلانات الممولة على باقتي انطلاقة ونمو (شهريًا)</td><td><span class="num">1,000</span></td></tr>
+      <tr><td>إعداد وتحسين صفحة جوجل ماب مرة واحدة (صور، ساعات العمل، الخدمات، الأسئلة)</td><td><span class="num">600</span></td></tr>
+      <tr><td>إعداد واتساب للأعمال: كتالوج الخدمات وردود سريعة</td><td><span class="num">400</span></td></tr>
+      <tr><td>ترجمة لغة إضافية لكل الفيديوهات في الشهر</td><td><span class="num">400</span></td></tr>
+      <tr><td>جلسة تصوير فوتوغرافي للورشة والفريق (30 صورة معدّلة)</td><td><span class="num">800</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note">ميزانية الإعلانات تُدفع مباشرة للمنصات من حساب الورشة. نوصي بما بين <span class="num">2,000</span> و<span class="num">4,000</span> ريال شهريًا للبدء، ونعدّلها حسب النتائج.</div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>مثال لشهر في باقة «نمو»</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>الأسبوع</th><th>المحتوى</th></tr></thead>
+    <tbody>
+      <tr><td>الأسبوع 1</td><td>«كم يكلف؟» × 2 + قبل وبعد × 1 + عرض الأسبوع</td></tr>
+      <tr><td>الأسبوع 2</td><td>فيديو احترافي: «تعرّف على ورشتنا» + اسأل الميكانيكي × 2</td></tr>
+      <tr><td>الأسبوع 3</td><td>جاهزة خلال ساعة × 2 + قبل وبعد × 1 + عرض الأسبوع</td></tr>
+      <tr><td>الأسبوع 4</td><td>محتوى موسمي × 1 + قبل وبعد × 1 + عرض الأسبوع + تقرير الأداء</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="n">8</span>خطوات التنفيذ</h2>
+  <div class="grid2">
+    <div class="box"><h3>الأسبوع الأول</h3><p>اجتماع لاعتماد الأفكار، وزيارة للورشة، وإعداد الحسابات، وتصوير أول دفعة.</p></div>
+    <div class="box"><h3>الأسبوع الثاني</h3><p>أول فيديوهات تُنشر، ويبدأ الجدول الثابت للنشر.</p></div>
+    <div class="box"><h3>كل شهر</h3><p>تقرير بالمشاهدات والرسائل وطلبات الحجز، وتعديل المحتوى حسب ما نجح.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">9</span>ملخص العرض والشروط</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>البند</th><th>الباقة المختارة</th><th>السعر (ريال)</th></tr></thead>
+    <tbody>
+      <tr><td>الباقة الشهرية</td><td>☐ انطلاقة &nbsp; ☐ نمو &nbsp; ☐ تميّز</td><td><span class="num">........</span></td></tr>
+      <tr><td>الإضافات</td><td>.................................</td><td><span class="num">........</span></td></tr>
+      <tr class="total"><td colspan="2">الإجمالي الشهري</td><td><span class="num">........</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="box"><h3>الدفع</h3><ul>
+      <li>الدفعة الشهرية مقدمًا قبل بدء كل شهر</li>
+      <li>حزمة الإطلاق: 50% عند التأكيد و50% عند التسليم</li>
+      <li>الأسعار بالريال القطري</li>
+    </ul></div>
+    <div class="box"><h3>الشروط</h3><ul>
+      <li>الحد الأدنى للتعاقد 3 أشهر</li>
+      <li>جولتا تعديل لكل فيديو</li>
+      <li>تتوفر الورشة وفريقها في مواعيد التصوير المتفق عليها</li>
+      <li>الفيديوهات الإضافية خارج الباقة تُسعَّر بالأسعار المستقلة</li>
+      <li>العرض ساري 14 يومًا من تاريخه</li>
+    </ul></div>
+  </div>
+  <div class="sign"><div>عن الورشة: الاسم والتوقيع والتاريخ</div><div>عن ALFAYTRI: الاسم والتوقيع والتاريخ</div></div>
+</section>
+
+</main>
+<footer><span>ALFAYTRI Media &amp; Marketing</span><span>alfaytri.com</span></footer>
+</body>
+</html>
