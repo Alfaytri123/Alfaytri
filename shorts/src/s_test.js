@@ -1,0 +1,7 @@
+import {makeChar,pose,face,hand,nod,box,mat,walk} from './engine.js';
+let C=[];export const hide=()=>{};
+export function setup(S){const f=mat('#6b5a48',{bump:'plaster'});box(12,.1,12,f,[0,-.05,0],S.s);box(12,6,.1,mat('#4a5560',{bump:'plaster',brep:4,bs:5}),[0,3,-2],S.s);
+ C=[makeChar({wear:'ghutra',mous:'#17100d',placket:1}),makeChar({wear:'shemagh',evil:1,skin:'#8d7a68',color:'#d8d0c0'}),makeChar({wear:'shayla',color:'#17141c',batoola:1,gold:1,sickle:1,hoof:1,evil:1,skin:'#b08a6c'}),makeChar({kind:'donkey',color:'#a3283a',pat:'flower',hoof:1}),makeChar({wear:'long',color:'#e8e2da',scale:.75}),makeChar({wear:'hair',color:'#4f6fa8',pat:'stripe',scale:.8,fingers:[5,6]}),makeChar({wear:'none',evil:1,skin:'#5f8f8a',color:'#1e3a3c',pat:'scale',claw:1})];C.forEach(c=>S.s.add(c))}
+export const shots=[{at:0,f:({S,T})=>{const L=C;S.light({key:[[3,5,5],[0,1,0],'#ffd9a8',60,.7],amb:.7,pts:[[[-3,2,2],'#4a7cff',6]]});L.forEach((c,i)=>pose(c,(i%4-1.5)*.95+(i>3?.4:0),i>3?.9:-.3,0,0));
+ face(L[0],{mouth:'flat'});face(L[1],{mouth:'grin',eyes:'evil'});face(L[2],{mouth:'grin',eyes:'evil'});hand(L[2],1,[.35,1.25,.3],{dir:[0,1,.2]});face(L[4],{mouth:'sad'});face(L[5],{mouth:'open',eyes:'wide',brow:1});hand(L[5],1,[.2,1.2,.35],{dir:[0,1,0]});face(L[6],{mouth:'fish',eyes:'white'});hand(L[6],0,[-.3,1.2,.4],{dir:[0,1,.3]});
+ if(T<1)S.cam([0,1.5,7.4],[0,.95,0],38);else{const i=Math.floor(T)-1,c=L[i%7],s=c.scale.x;S.cam([c.position.x+.15,1.68*s,c.position.z+1.35*s],[c.position.x,1.52*s,c.position.z],36)}}}];

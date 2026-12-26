@@ -1,0 +1,1 @@
+npx esbuild main.js --bundle --format=iife --loader:.woff2=dataurl --outfile=bundle.js --log-level=warning && echo '<!doctype html><meta charset=utf-8><body><script src=bundle.js></script>' > index.html

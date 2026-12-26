@@ -1,0 +1,41 @@
+import {solo,Kit,V,box,cyl,sph,mat,glow,grp,mesh,THREE,param,pose,face,hand,nod,walk,cu,door,bed,palm,stars,moon,lie,seg,lerp,clamp,wallWithHole,N} from './engine.js';
+let K,B,B2,D,ball,dr;export const hide=()=>K.hide();
+export const hl={'لا':2,'الظهر':1,'القايلة':1,'حمارة':2,'الكورة':1,'حوافر':2,'تك':2,'حمار':2,'وراس':2,'أمك':1,'أمي':1,'افتحي':1,'نفسي':2,'وراي':2,'إنت':1,'بروحها':2,'تحرق':1};
+export const cards=[['أكسر الدريشة وأدخل','وأواجه نفسي'],['ألتفت وأواجهها','وجه لوجه']];
+export function setup(S){K=new Kit(S);
+ K.set('al',g=>{const w=mat('#d8b27c',{bump:'plaster',brep:4,bs:9}),w2=mat('#c99f68',{bump:'plaster',brep:3,bs:9}),wd=mat('#6b4426',{bump:'wood',bs:5});box(40,.1,60,mat('#d9b988',{bump:'sand',brep:24,bs:6}),[0,-.05,-10],g);
+  const bl=[[-2.9,0,3.4],[-2.75,-5.2,2.9],[-3.0,-10.5,3.8]];bl.forEach(([x,z,h],i)=>{box(2.2,h,5.2,i%2?w2:w,[x,h/2,z],g);for(let k=0;k<6;k++)cyl(.06,.06,.5,wd,[x+1.25,h-.45,z-2.1+k*.8],g,[0,0,Math.PI/2],8)});
+  const br=[[2.9,.4,3.0],[2.8,-5,3.7]];br.forEach(([x,z,h],i)=>{box(2.2,h,5.2,i%2?w:w2,[x,h/2,z],g);for(let k=0;k<6;k++)cyl(.06,.06,.5,wd,[x-1.25,h-.45,z-2.1+k*.8],g,[0,0,Math.PI/2],8)});
+  box(9,3.4,1,w2,[1.5,1.7,-14],g);box(1.4,4.6,1.4,w,[-2.2,2.3,-15.5],g);box(.05,2,1,wd,[-1.79,1,.2],g);box(.06,.7,.7,wd,[-1.63,1.7,-4.6],g);palm(g,[3.6,0,-12],5.2);const c=mat('#b5673c',{bump:'plaster',rough:.8});sph(.28,c,[1.45,.26,-1.4],g,[1,1.1,1]);cyl(.12,.15,.14,c,[1.45,.6,-1.4],g);
+});
+ K.set('front',g=>{const w=mat('#d8b27c',{bump:'plaster',brep:4,bs:9});box(40,.1,30,mat('#d9b988',{bump:'sand',brep:24,bs:6}),[0,-.05,5],g);box(1.4,3.4,.3,w,[-2.1,1.7,-2],g);box(1.05,3.4,.3,w,[0,1.7,-2],g);box(3,3.4,.3,w,[3.1,1.7,-2],g);box(1.1,1.2,.3,w,[-.95,2.8,-2],g);box(1.1,.75,.3,w,[1.07,.375,-2],g);box(1.1,1.2,.3,w,[1.07,2.8,-2],g);dr=door(g,[-.95,.02,-1.98],0,'#2f6f74');dr.scale.y=1.04;
+  const wd=mat('#5a3820',{bump:'wood'});for(const x of[.52,1.62])box(.07,1.5,.1,wd,[x,1.47,-1.84],g);for(const y of[.76,2.2])box(1.17,.07,.1,wd,[1.07,y,-1.84],g);
+  box(3,3,.1,mat('#2d4a5e',{bump:'plaster'}),[1.07,1.5,-4.6],g);box(3,.05,2.6,mat('#4a3a2c'),[1.07,.0,-3.4],g);bed(g,[1.07,.25,-3.25],Math.PI/2,'#33507e','stripe');for(let k=0;k<7;k++)cyl(.06,.06,.4,wd,[-2.4+k*.9,3.0,-1.75],g,[Math.PI/2,0,0],8)});
+ ball=K.set('ball',g=>{sph(.13,mat('#efe9dc',{bump:'skin',rough:.6}),[0,0,0],g);const p=mat('#1c1c22');for(const d of[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1],[.58,.58,.58],[-.58,.58,.58],[.58,-.58,.58],[.58,.58,-.58],[-.58,-.58,.58],[-.58,.58,-.58]]){sph(.05,p,[d[0]*.092,d[1]*.092,d[2]*.092],g)}});
+ const o={wear:'hair',color:'#efe8d8',scale:.72,placket:1};B=K.char('B',o);B2=K.char('B2',{...o,evil:1});D=K.char('D',{kind:'donkey',color:'#a3283a',pat:'flower',hoof:1,claw:1,skin:'#6f635a',scale:1.08})}
+const SUN={key:[[5,13,5],[0,.5,-3.5],'#ffe2ae',330,.75],sky:'#ffe9c0',gnd:'#b07a40',amb:1.15,bg:'#f0c98a',fog:['#eecb92',9,34],exp:.92};
+const FR={...SUN,key:[[3.5,9,7],[0,1,-2],'#ffe2ae',190,.6]};
+const heat=(S)=>{S.fx.vig=.5;S.fx.bloom=.36};const bl=(x,y,z,r)=>{ball.visible=true;ball.position.set(x,y,z);ball.rotation.set(r,0,r*.4)};
+const lyB=(o)=>{reset2(B2);B2.position.set(.35+.0,.93,-3.25);B2.rotation.set(-Math.PI/2,0,0);B2.rotation.order='XYZ';B2.rotation.set(0,0,Math.PI/2);face(B2,o)};const reset2=G=>pose(G,0,0,0);
+export const shots=[
+{at:0,f:({S,u,T,since})=>{K.show('al');S.light(SUN);heat(S);pose(B,.15,-1,0);face(B,{look:[.4*Math.sin(T*2),0],mouth:'smile'});hand(B,1,[.3,.95,.25],{dir:[0,.2,1],curl:.7});hand(B,0,[-.02,.95,.32],{dir:[1,.2,.4],curl:.7});bl(.24,.73,-.72,.4);pose(D,-.7,lerp(-7.5,-5.5,u),.1);D.visible=since(0,2)>0;face(D,{});S.cam([.2,1.25,lerp(2.0,1.5,u)],[-.1,1.0,-3],46,1,0,T)}},
+{at:0,w:8,f:({S,u,T,since})=>{K.show('al');S.light(SUN);heat(S);const k=seg(since(0,8),0,.2);pose(D,0,-2,0);nod(D,.1-.1*k,0,.12*k);cu(S,D,lerp(2.0,1.35,k),.12,T,{shake:.006*k,low:.02})}},
+{at:1,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);S.cam([.2,lerp(5.2,3.4,u),lerp(4.5,2.8,u)],[0,.6,-6],50,1,0,T)}},
+{at:1,w:6,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);pose(D,lerp(-2.4,-1.35,u),-6,.7);face(D);nod(D,.05,.2);S.cam([.6,1.4,-1.2],[-.9,1.35,-6],40,1,0,T)}},
+{at:2,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);pose(D,.1,-6+u*1.2,.25*Math.sin(T*2));walk(D,T,.8);nod(D,0,.6*Math.sin(T*2.2));S.cam([-.4,.7,-1.6],[0,1.25,-6],44,1,0,T)}},
+{at:3,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);pose(B,0,lerp(-4,-1.8,u),0);walk(B,T*1.4,1);face(B,{mouth:'smile',brow:1});const h=Math.abs(Math.sin(T*5));bl(.42,.15+.5*h,lerp(-3.6,-1.4,u),T*6);S.cam([.5,1.1,.9],[.1,.8,-3],46,1,0,T)}},
+{at:4,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);pose(B,0,-1.6,Math.PI);bl(.35,.13,-1.7,0);S.cam([lerp(.5,.1,u),1.7,lerp(.8,1.4,u)],[0,1.0,-6],50,1,0,T)}},
+{at:5,f:({S,u,T,since})=>{K.show('al');S.light(SUN);heat(S);const k=clamp((since(5,1)-.0)/1.5);pose(B,-.2,-1.2,Math.PI);B.userData.root.rotation.x=-.12*seg(k,0,.2);bl(lerp(.1,.5,k),.13+1.3*Math.sin(k*Math.PI)*(1-k*.3),lerp(-1.6,-11.5,k),-T*12);S.cam([.4,1.25,1.0],[.1,.95,-6],46,1,0,T)}},
+{at:6,f:({S,u,T,since})=>{K.show('al');S.light(SUN);heat(S);const k=clamp((since(6,1)-.1)/1.9);pose(B,-.5,-1.2,Math.PI-.3);bl(lerp(.4,.12,k),.13,lerp(-11,-.55,1-Math.pow(1-k,1.6)),-T*5*(1-k)+20);S.cam([.25,.55,.95],[.1,.55,-5],46,1,0,T)}},
+{at:7,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);pose(B,0,-1.4,0);face(B,{eyes:'wide',brow:1.8,mouth:'flat',look:[.5*Math.sin(T*3),0]});cu(S,B,1.35,.1,T)}},
+{at:7,w:3,f:({S,u,T,since})=>{K.show('al');S.light(SUN);heat(S);const s=[4,5,6].filter(i=>true)&&[3,4,5].map(i=>since(7,i)).filter(x=>x>0).length;const st=Math.min(3,s);pose(D,-.2,-4.4+st*.55,0);D.userData.root.position.y=.12;D.userData.feet.position.y=-.12;S.cam([.15,.4,-.8],[-.2,.24,-4],42,1,0,T);S.fx.capY=.8}},
+{at:8,f:({S,u,T,since})=>{K.show('al');S.light(SUN);heat(S);const k=seg(since(8),0,1.2);pose(D,lerp(-2.6,-.85,k),-5,.45);nod(D,0,.1);hand(D,1,[.5,1.2,.25],{dir:[.4,.8,.2]});S.cam([.7,1.45,lerp(-.4,-1.2,u)],[-.5,1.15,-5],42,1,0,T)}},
+{at:8,w:5,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);pose(D,0,-3,0);nod(D,.02,0,lerp(0,.2,u));cu(S,D,lerp(1.9,1.4,u),-.15,T,{shake:.005,low:.02})}},
+{at:9,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);pose(B,.15,lerp(-3.4,-1.2,u),0);walk(B,T*2,1.6);face(B,{eyes:'wide',brow:2,mouth:'open'});pose(D,-.2,lerp(-8,-4,u),0);walk(D,T*1.6,1.2);S.cam([.2,1.0,.8],[0,1.0,-4],48,1,.012,T)}},
+{at:9,w:2,f:({S,u,T})=>{K.show('front');S.light(FR);heat(S);pose(B,-.95,-1.35,Math.PI);const k=Math.sin(T*22);hand(B,1,[.16,1.45,.36+.05*k],{dir:[0,1,.1],curl:1.5});face(B,{});dr.position.x=-.95+.006*k;S.cam([-.1,1.35,.9],[-.8,1.05,-1.8],44,1,.003,T)}},
+{at:10,f:({S,u,T,since})=>{K.show('front');S.light(FR);heat(S);dr.position.x=-.95;const k=since(10,4)>0;pose(B,-.95,-1.3,.5);face(B,{eyes:'wide',brow:2,mouth:k?'sad':'flat',look:[-.5,.1]});nod(B,0,-.2);cu(S,B,lerp(1.5,1.2,u),-.15,T)}},
+{at:11,f:({S,u,T,since})=>{K.show('front');const k=since(11,2)>-.1;S.light({...FR,pts:[[[1.0,2.0,-2.6],'#8fd0ff',7]]});heat(S);if(!k){pose(B,1.05,-1.35,Math.PI);S.cam([.5,1.5,.9],[1.05,1.15,-2],44,1,0,T)}else{pose(B2,1.72,-3.25,0,.92);B2.rotation.set(0,0,Math.PI/2);face(B2,{open:since(11,4)>.25?1:0,eyes:'evil',mouth:since(11,4)>.25?'grin':'flat'});S.cam([.95,1.62,lerp(-1.7,-2.0,u)],[.72,.98,-3.25],44,1,0,T)}}},
+{at:12,f:({S,u,T,since})=>{K.show('front');S.light(FR);heat(S);pose(B,.7,-.9,0);face(B,{eyes:'wide',brow:2,mouth:'sad',look:[.4,.3]});pose(D,1.0,lerp(-1.75,-1.5,u),-.1);nod(D,.25);hand(D,0,[-.42,1.12,.42],{dir:[-.1,.6,.8],curl:.3});S.cam([.8,1.35,lerp(1.5,1.15,u)],[.85,1.28,-1.3],44,1,.003,T)}},
+{at:13,f:({S,u,T})=>{K.show('front');S.light({...FR,pts:[[[1.0,2.0,-2.6],'#8fd0ff',7]]});heat(S);pose(B,.1,-.6,0);face(B,{eyes:'wide',brow:2,mouth:'sad',look:[.6*Math.sin(T*2),0]});pose(B2,1.07,-2.6,0);face(B2,{eyes:'evil',mouth:'grin'});B2.position.y=.42;S.cam([.5,1.35,lerp(2.7,2.4,u)],[.42,1.62,-1.6],48,1,0,T)}},
+{at:14,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);pose(B,-.32,-1.6,0);face(B,{eyes:'wide',brow:2,mouth:'flat',look:[.7,.2]});pose(D,.35,-2.6,-.1);nod(D,.12,-.1,.1);S.cam([0,1.3,lerp(1.7,1.4,u)],[0,1.7,-2.4],48,1,0,T)}},
+{at:15,f:({S,u,T})=>{K.show('al');S.light(SUN);heat(S);pose(D,0,-3,0);nod(D,.02,0,lerp(-.1,.2,u));cu(S,D,lerp(2.3,1.8,u),0,T,{low:-.26})}}];
